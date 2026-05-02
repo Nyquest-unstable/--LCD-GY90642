@@ -11,7 +11,7 @@
 #include "mlx90642_api.h"
 #include "thermal.h"
 #include "display.h"
-#include "lvgl/lvgl.h"
+#include "lvgl.h"
 #include "lv_port_disp.h"
 #include "lv_port_tick.h"
 #include "sysmon_data.h"

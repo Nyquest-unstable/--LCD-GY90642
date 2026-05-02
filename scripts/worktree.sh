@@ -7,8 +7,8 @@ show_help() {
     echo ""
     echo "Options:"
     echo "  --help    Show this help message"
-    echo "  --merge   Merge the worktree branch into current branch"
-    echo "  --delete  Delete the worktree"
+    echo "  --delete [name]  Delete the worktree (default: test)"
+    echo "  --merge [name]   Merge the worktree branch into current branch (default: test)"
     echo ""
     echo "Arguments:"
     echo "  NAME      Worktree name (creates worktree/<name> and branch <current>-<name>)"
@@ -27,22 +27,24 @@ fi
 CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
 
 if [ "$1" = "--delete" ]; then
-    WORKTREE_PATH="${WORKTREE_DIR}/test"
-    BRANCH_NAME="${CURRENT_BRANCH}-test"
+    WORKTREE_NAME="${2:-test}"
+    WORKTREE_PATH="${WORKTREE_DIR}/${WORKTREE_NAME}"
+    BRANCH_NAME="${CURRENT_BRANCH}-${WORKTREE_NAME}"
     if [ ! -d "$WORKTREE_PATH" ]; then
         echo "Error: Worktree at $WORKTREE_PATH does not exist"
         exit 1
     fi
     echo "Deleting worktree at $WORKTREE_PATH..."
-    git worktree remove "$WORKTREE_PATH"
+    git worktree remove --force "$WORKTREE_PATH"
     git branch -D "$BRANCH_NAME" 2>/dev/null
     echo "Done"
     exit 0
 fi
 
 if [ "$1" = "--merge" ]; then
-    WORKTREE_PATH="${WORKTREE_DIR}/test"
-    BRANCH_NAME="${CURRENT_BRANCH}-test"
+    WORKTREE_NAME="${2:-test}"
+    WORKTREE_PATH="${WORKTREE_DIR}/${WORKTREE_NAME}"
+    BRANCH_NAME="${CURRENT_BRANCH}-${WORKTREE_NAME}"
     if [ ! -d "$WORKTREE_PATH" ]; then
         echo "Error: Worktree at $WORKTREE_PATH does not exist"
         exit 1

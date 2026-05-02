@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(CoreMP135_SysMon VERSION 1.0.0 LANGUAGES C)
+project(ThermalCamera VERSION 1.0.0 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -61,8 +61,8 @@ set(CAPTURE_SOURCES
     third-part/mlx90642-library-main/src/MLX90642.c
 )
 
-add_executable(CoreMP135_Capture ${CAPTURE_SOURCES} ${HEADERS})
-target_link_libraries(CoreMP135_Capture m pthread)
+add_executable(ThermalCapture ${CAPTURE_SOURCES} ${HEADERS})
+target_link_libraries(ThermalCapture m pthread)
 
-add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})
-target_link_libraries(${PROJECT_NAME} lvgl pthread m)
+add_executable(ThermalCamera ${SOURCES} ${HEADERS})
+target_link_libraries(ThermalCamera lvgl pthread m)

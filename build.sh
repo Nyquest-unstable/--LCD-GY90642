@@ -2,7 +2,7 @@
 
 BUILD_DIR="build"
 OUT_DIR="out"
-PROJECT_NAME="CoreMP135_App"
+PROJECT_NAME="ThermalCamera"
 
 show_help() {
     echo "Usage: ./build.sh [option]"
