@@ -1,2 +1,12 @@
 build/
 out/
+doc/
+worktree/
+temp/
+.trae/
+config/
+*.o
+*.so
+*.a
+CMakeCache.txt
+*.cmake

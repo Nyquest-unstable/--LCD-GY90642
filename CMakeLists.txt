@@ -13,6 +13,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/out)
 include_directories(
     ${CMAKE_SOURCE_DIR}/inc
     ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/third-part/mlx90642-library-main/inc
 )
 
 set(SOURCES
@@ -20,14 +21,37 @@ set(SOURCES
     src/gpio.c
     src/i2c.c
     src/lcd.c
+    src/mlx90642_depends.c
+    src/mlx90642_api.c
+    src/thermal.c
+    src/display.c
+    src/log.c
+    third-part/mlx90642-library-main/src/MLX90642.c
 )
 
 set(HEADERS
     inc/gpio.h
     inc/i2c.h
     inc/lcd.h
+    inc/thermal.h
+    inc/display.h
+    inc/mlx90642_api.h
+    inc/mlx90642_depends.h
+    inc/log.h
 )
 
-add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})
+set(CAPTURE_SOURCES
+    src/capture.c
+    src/gpio.c
+    src/i2c.c
+    src/mlx90642_depends.c
+    src/mlx90642_api.c
+    src/log.c
+    third-part/mlx90642-library-main/src/MLX90642.c
+)
 
-target_link_libraries(${PROJECT_NAME} m)
+add_executable(CoreMP135_Capture ${CAPTURE_SOURCES} ${HEADERS})
+target_link_libraries(CoreMP135_Capture m pthread)
+
+add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})
+target_link_libraries(${PROJECT_NAME} m pthread)
